@@ -98,3 +98,7 @@ pnpm preview
 ```
 
 The tests cover catalog validity, date and tag ordering, pagination, search, deep links, local stars, and asset paths. Preview the production build to check the viewer, theme and keyboard controls on desktop and mobile.
+
+## License
+
+Stillmark’s code is available under the [MIT License](LICENSE). The README demo photos have [separate credits and licensing](docs/preview-credits.md).
