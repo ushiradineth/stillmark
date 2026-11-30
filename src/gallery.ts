@@ -19,6 +19,7 @@ export interface GalleryImage {
 
 export const IMAGES_PER_PAGE = 8;
 export const TAGS_PER_PAGE = 3;
+export const timelinePage = (imageIndex: number) => Math.floor(imageIndex / IMAGES_PER_PAGE) + 1;
 
 const monthFormat = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const shortMonthFormat = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });

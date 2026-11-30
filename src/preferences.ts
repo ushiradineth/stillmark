@@ -13,8 +13,9 @@ export function readPreference(key: string) {
 export function writePreference(key: string, value: string) {
   try {
     window.localStorage.setItem(key, value);
+    return true;
   } catch {
-    // Keep the in-memory preference usable when storage is disabled or full.
+    return false;
   }
 }
 

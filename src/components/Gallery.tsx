@@ -12,17 +12,20 @@ type GalleryProps = {
   tags: readonly GalleryTag[];
   stars: ReadonlySet<string>;
   onToggleStar: (id: string) => void;
+  onOpenImage: (anchorId: string) => void;
 } & (
   { kind: 'tags'; page: Page<TagGroup> } |
   { kind: 'timeline' | 'starred'; page: Page<GalleryImage> }
 );
 
-function ImageGrid({ images, route, tags, stars, onToggleStar }: {
+function ImageGrid({ images, route, tags, stars, scope = 'list', onToggleStar, onOpenImage }: {
   images: readonly GalleryImage[];
   route: Route;
   tags: readonly GalleryTag[];
   stars: ReadonlySet<string>;
+  scope?: string;
   onToggleStar: (id: string) => void;
+  onOpenImage: (anchorId: string) => void;
 }) {
   return (
     <ul className="image-grid">
@@ -31,7 +34,15 @@ function ImageGrid({ images, route, tags, stars, onToggleStar }: {
         const href = routeHref({ ...route, imageId: image.id });
         return (
           <li className="image-card" key={image.id}>
-            <a className="card-link" href={href} aria-label={`Open ${image.title}`}>
+            <a
+              className="card-link"
+              id={`photo:${scope}:${image.id}`}
+              href={href}
+              aria-label={`Open ${image.title}`}
+              onClick={(event) => {
+                if (!event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) onOpenImage(event.currentTarget.id);
+              }}
+            >
               <div className="image-frame"><Photo image={image} thumbnail /></div>
               <div className="image-caption">
                 <span>{image.title}</span>
@@ -79,8 +90,8 @@ function Pagination({ page, route, unit }: { page: Page<unknown>; route: Route; 
 }
 
 export function Gallery(props: GalleryProps) {
-  const { kind, page, route, tags, stars, onToggleStar } = props;
-  const grid = { route, tags, stars, onToggleStar };
+  const { kind, page, route, tags, stars, onToggleStar, onOpenImage } = props;
+  const grid = { route, tags, stars, onToggleStar, onOpenImage };
   if (page.total === 0) {
     return (
       <main className="gallery-main">
@@ -107,7 +118,7 @@ export function Gallery(props: GalleryProps) {
               <p>{itemCount(images.length, 'image')}</p>
               {tag.startedOn && <time className="index-label" dateTime={tag.startedOn}>Started {formatShortMonth(tag.startedOn)}</time>}
             </div>
-            {images.length > 0 ? <ImageGrid {...grid} images={images} /> : <p className="muted">No images in this tag yet.</p>}
+            {images.length > 0 ? <ImageGrid {...grid} images={images} scope={tag.id} /> : <p className="muted">No images in this tag yet.</p>}
           </section>
         ))}
         <Pagination page={page} route={route} unit="tag" />

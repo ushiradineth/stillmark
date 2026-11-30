@@ -53,7 +53,7 @@ export function Viewer({ image, tags, starred, navigation, onToggleStar }: {
       const href = event.key === 'ArrowLeft' ? previousHref : event.key === 'ArrowRight' ? nextHref : event.key === 'Escape' ? backHref : undefined;
       if (!href) return;
       event.preventDefault();
-      window.location.hash = href;
+      window.location.assign(href);
     }
 
     window.addEventListener('keydown', onKeyDown);

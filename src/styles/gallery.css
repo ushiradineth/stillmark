@@ -46,7 +46,7 @@
 
 .view-tab[aria-current] { border-color: var(--rule); }
 
-.search-launcher { gap: var(--space-2); padding-inline: var(--space-3); font-size: 0.8125rem; }
+.search-launcher { gap: var(--space-2); min-width: 8.75rem; justify-content: center; padding-inline: var(--space-3); font-size: 0.8125rem; }
 
 .theme-switch { gap: 2px; padding: 3px; background: var(--well); }
 
@@ -63,11 +63,11 @@
 
 .description-row { min-height: 1.5rem; color: var(--muted); font-size: 0.875rem; }
 
-.description-row .index-label { flex: none; }
+.description-row .index-label { flex: none; font-size: 0.75rem; }
 
 .gallery-main { margin-inline: var(--gutter); }
 
-.timeline-gallery { display: grid; gap: 1.8125rem; padding-bottom: 2.8125rem; }
+.timeline-gallery { display: grid; gap: 1.875rem; padding-bottom: 2.8125rem; }
 
 .date-group { display: grid; gap: var(--space-4); }
 
@@ -80,7 +80,7 @@
   padding-top: 0.875rem;
 }
 
-.section-header h2 { font-size: 1.0625rem; font-weight: 550; }
+.section-header h2 { font-size: 1.0625rem; font-weight: 500; }
 
 .image-grid {
   display: grid;
@@ -96,7 +96,7 @@
 .image-frame {
   border-radius: var(--photo-radius);
   overflow: hidden;
-  aspect-ratio: 315 / 244;
+  aspect-ratio: 314.5 / 244;
   background: var(--well);
 }
 
@@ -224,6 +224,7 @@
   .header-controls { gap: var(--space-2); }
   .view-nav { gap: 2px; }
   .view-tab { padding-inline: var(--space-2); font-size: 0.8125rem; }
+  .search-launcher { min-width: 0; }
   .search-launcher kbd { display: none; }
   .description-row { align-items: flex-start; gap: var(--space-3); }
   .description-row .index-label { padding-top: 0.2rem; }

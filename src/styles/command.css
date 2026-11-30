@@ -1,0 +1,93 @@
+.command-panel {
+  --panel-top: min(16.5svh, 9.25rem);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: var(--panel-top) 0 auto;
+  margin: 0 auto;
+  width: 40rem;
+  max-height: min(34rem, calc(100dvh - var(--panel-top) - var(--space-4)));
+}
+
+.command-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  min-height: 4rem;
+  border-bottom: var(--border);
+  color: var(--muted);
+}
+
+.command-field input {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.125rem;
+  letter-spacing: -0.015em;
+  padding: 0;
+}
+
+.command-field input::placeholder { color: var(--muted); opacity: 1; }
+.command-dismiss { display: grid; place-items: center; min-height: 1.75rem; border-radius: var(--space-1); }
+
+.command-results { overflow-y: auto; overscroll-behavior: contain; }
+
+.command-results:not(:empty) { padding: var(--space-3) 0.625rem 0.625rem; }
+
+.command-group-label { padding-inline: var(--space-3); margin-bottom: var(--space-2); }
+
+.command-results [role='group'] + [role='group'] { margin-top: var(--space-2); }
+
+.command-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 2.6875rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 0.4375rem;
+  text-align: start;
+  font-size: 0.875rem;
+}
+
+.command-option + .command-option { margin-top: 2px; }
+.command-option[aria-selected='true'] { background: var(--well); }
+.command-option > svg { color: var(--muted); }
+.command-name { flex: 1; overflow-wrap: anywhere; }
+.command-hint { color: var(--muted); font-size: 0.75rem; text-align: end; }
+
+.command-thumbnail {
+  flex: none;
+  width: 2.5rem;
+  height: 2rem;
+  border-radius: var(--photo-radius);
+  background: var(--well);
+  overflow: hidden;
+}
+
+.command-empty { display: block; padding: var(--space-5); color: var(--muted); font-size: 0.875rem; }
+
+.command-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  border-top: var(--border);
+  padding: 0.875rem var(--space-5);
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.command-footer span { display: inline-flex; align-items: center; gap: 0.375rem; }
+.command-footer kbd:last-of-type { margin-inline-end: 0.1875rem; }
+
+@media (max-width: 37rem) {
+  .command-field { gap: var(--space-2); padding-inline: var(--space-3); }
+  .command-field input { font-size: 1rem; }
+  .command-option { padding-inline: var(--space-2); }
+  .command-hint { display: none; }
+}

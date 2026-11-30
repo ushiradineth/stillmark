@@ -10,7 +10,9 @@ export function Modal({ dialogRef, label, className, onClose, children }: {
 }) {
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (dialog && !dialog.open) dialog.showModal();
+    if (!dialog || dialog.open) return;
+    dialog.setAttribute('closedby', 'any');
+    dialog.showModal();
   }, [dialogRef]);
 
   return (
@@ -19,11 +21,6 @@ export function Modal({ dialogRef, label, className, onClose, children }: {
       className={`modal ${className}`}
       ref={dialogRef}
       onClose={onClose}
-      onClick={(event) => {
-        if (event.target !== event.currentTarget) return;
-        const { left, top, right, bottom } = event.currentTarget.getBoundingClientRect();
-        if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) event.currentTarget.close();
-      }}
     >
       {children}
     </dialog>
