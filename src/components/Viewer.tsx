@@ -78,7 +78,7 @@ export function Viewer({ image, tags, starred, navigation, onToggleStar }: {
           <div>
             <dt className="index-label">Source</dt>
             <dd><a className="source-link" href={image.source.url} target="_blank" rel="noreferrer">
-              {image.source.name === 'Wonder' ? 'View reference on Wonder' : `View original on ${image.source.name}`}
+              View original on {image.source.name}
               <ArrowUpRight size={14} aria-hidden="true" />
             </a></dd>
           </div>
