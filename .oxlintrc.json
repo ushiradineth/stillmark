@@ -1,0 +1,10 @@
+{
+  "plugins": ["react", "jsx-a11y"],
+  "categories": { "correctness": "error" },
+  "overrides": [
+    {
+      "files": ["src/components/CommandPalette.tsx"],
+      "rules": { "jsx-a11y/prefer-tag-over-role": "off" }
+    }
+  ]
+}
