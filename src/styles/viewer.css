@@ -1,0 +1,81 @@
+.viewer-controls, .viewer-step { display: flex; align-items: center; gap: var(--space-4); }
+.viewer-controls { justify-content: space-between; }
+
+.viewer-index {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.viewer {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 21.25rem);
+  border-top: var(--border);
+}
+
+.viewer-stage {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  height: max(36rem, calc(100svh - 12.5rem));
+  padding: 2.25rem;
+  background: var(--well);
+}
+
+.viewer-stage .photo, .image-modal .photo { object-fit: contain; min-height: 0; }
+
+.expand-image, .image-modal-close {
+  position: absolute;
+  right: var(--space-5);
+  background: var(--paper);
+}
+
+.expand-image { bottom: var(--space-5); }
+.image-modal-close { top: var(--space-5); }
+
+.viewer-details {
+  min-width: 0;
+  padding: 2.5rem 2.125rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-7);
+}
+
+.viewer-credit { display: grid; gap: var(--space-2); }
+
+.metadata { width: 100%; margin: 0; }
+.metadata dd { margin: 0; font-size: 0.875rem; }
+.metadata > div { border-top: var(--border); padding: var(--space-5) 0 var(--space-7); display: grid; gap: var(--space-2); }
+
+.source-link { display: inline-flex; align-items: center; gap: var(--space-2); }
+.source-link:hover { text-decoration: underline; text-underline-offset: 0.23em; }
+
+.viewer-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.viewer-tags a { display: inline-block; padding: 0.375rem var(--space-3); border: var(--border); border-radius: var(--pill); font-size: 0.8125rem; }
+.viewer-tags a:hover { background: var(--well); }
+
+.image-modal {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: calc(100vw - var(--space-8));
+  height: calc(100dvh - var(--space-8));
+  padding: var(--space-8);
+  background: var(--well);
+}
+
+@media (max-width: 56rem) {
+  .viewer { grid-template-columns: minmax(0, 1fr); }
+  .viewer-stage { height: clamp(17rem, 58svh, 38rem); padding: var(--space-5); }
+  .viewer-details { padding: var(--space-6) var(--gutter); }
+}
+
+@media (max-width: 37rem) {
+  .viewer-step { gap: var(--space-2); }
+  .viewer-controls { gap: var(--space-2); }
+  .image-modal { padding: var(--space-4); }
+}

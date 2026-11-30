@@ -120,3 +120,17 @@ kbd {
 .back-link { color: var(--muted); font-size: 0.875rem; }
 
 .back-link:hover { color: var(--ink); }
+
+.modal {
+  max-width: calc(100vw - var(--space-8));
+  max-height: calc(100dvh - var(--space-8));
+  border: var(--border);
+  border-radius: var(--panel-radius);
+  color: var(--ink);
+  background: var(--paper);
+  padding: 0;
+  overflow: hidden;
+}
+
+.modal:not([open]) { display: none; }
+.modal::backdrop { background: var(--scrim); }

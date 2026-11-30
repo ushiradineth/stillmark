@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Gallery } from './components/Gallery.tsx';
-import { Header } from './components/Header.tsx';
+import { Header, views } from './components/Header.tsx';
+import { Viewer, ViewerControls } from './components/Viewer.tsx';
 import { site } from './config.ts';
 import { images, tags } from './content/gallery.ts';
 import { groupByTag, IMAGES_PER_PAGE, itemCount, orderByDate, paginate, TAGS_PER_PAGE } from './gallery.ts';
@@ -42,6 +43,25 @@ export function App() {
   };
   const listRoute = { ...route, page: gallery.page.page, imageId: undefined };
   const copy = viewCopy[route.view];
+  const image = route.imageId ? ordered.find(({ id }) => id === route.imageId) : undefined;
+  const pageImages = gallery.kind === 'tags'
+    ? [...new Map(gallery.page.items.flatMap((group) => group.images.map((item) => [item.id, item] as const))).values()]
+    : gallery.page.items;
+  const sequence = image && !pageImages.some(({ id }) => id === image.id) ? [image] : pageImages;
+  const index = sequence.findIndex(({ id }) => id === image?.id);
+  const adjacentHref = (offset: number) => {
+    if (sequence.length < 2 || index < 0) return undefined;
+    const adjacent = sequence.at((index + offset + sequence.length) % sequence.length);
+    return adjacent ? routeHref({ ...listRoute, imageId: adjacent.id }) : undefined;
+  };
+  const navigation = {
+    backHref: routeHref(listRoute),
+    backLabel: views.find(({ id }) => id === route.view)?.label ?? 'Timeline',
+    previousHref: adjacentHref(-1),
+    nextHref: adjacentHref(1),
+    index,
+    total: sequence.length,
+  };
 
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -57,15 +77,21 @@ export function App() {
 
   return (
     <>
-      <Header title={copy.title} view={route.view} theme={theme} onThemeChange={setTheme}>
-        <div className="description-row">
+      <Header title={image?.title ?? copy.title} view={route.view} theme={theme} onThemeChange={setTheme}>
+        {image ? <ViewerControls {...navigation} /> : <div className="description-row">
           {tagId ? <a className="back-link" href={routeHref({ view: 'tags', page: 1 })}>
             <ArrowLeft size={15} aria-hidden="true" /> All tags
           </a> : <p>{copy.description}</p>}
           <span className="index-label">{itemCount(gallery.page.total, route.view === 'tags' ? 'tag' : 'image')}</span>
-        </div>
+        </div>}
       </Header>
-      <Gallery {...gallery} route={listRoute} tags={tags} stars={stars} onToggleStar={onToggleStar} />
+      {image ? <Viewer
+        image={image}
+        tags={tags.filter(({ id }) => image.tagIds.includes(id))}
+        starred={stars.has(image.id)}
+        navigation={navigation}
+        onToggleStar={onToggleStar}
+      /> : <Gallery {...gallery} route={listRoute} tags={tags} stars={stars} onToggleStar={onToggleStar} />}
     </>
   );
 }
